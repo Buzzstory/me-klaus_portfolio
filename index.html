@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klaus-Portfolio</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav role="navigation" class="container">
+            <a href="#accueil" aria-label="Accueil" class="logo">Zanzi *Dev*</a>
+            
+            <div id="nav-items" class="nav-items">
+                <div>
+                    <a href="#projets">Projets</a>
+                    <a href="#competences">Services</a> <a href="#contact" class="cta-link">Contact</a>
+                </div>
+                <button id="theme-toggle" aria-label="Changer le thème">🌙</button> 
+            </div>
+
+            <button id="menu-toggle" aria-controls="nav-items" aria-expanded="false" class="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero container">
+            <div class="profile-photo-container fade-in-element">
+                <img src="assets/images/profil.jpg" alt="Photo de profil de TOUKEM ZANZI yvan klaus">
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="main-title">Salut, je suis <span class="typewriter" id="typewriter-text"></span></h1>
+                
+                <h2>Développeur Web & Mobile Front- end UI/UX.</h2>
+                <p>J'allie la rigueur du code à l'empathie du design pour bâtir des interfaces performantes, accessibles et engageantes.</p>
+                <a href="#projets" class="cta-button">Découvrir mes études de cas</a>
+            </div>
+        </section>
+
+        <section id="statistiques" class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item fade-in-element">
+                        <span class="stat-number">Bac +2</span>
+                        <p class="stat-label">Niveau Scolaire</p>
+                    </div>
+                    <div class="stat-item fade-in-element">
+                        <span class="stat-number">15+</span>
+                        <p class="stat-label">Projets Terminés</p>
+                    </div>
+                    <div class="stat-item fade-in-element">
+                        <span class="stat-number">8</span>
+                        <p class="stat-label">Clients Satisfaits</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="projets" class="projects-section">
+            <div class="container">
+                <h2>Mes Études de Cas</h2>
+                <div class="projects-grid">
+                    <article class="project-card fade-in-element">
+                        <img src="assets/images/vente.jpg" alt="Capture d'écran du Projet 1">
+                        <div class="project-info">
+                            <h3>Refonte d'une application de E-commerce</h3>
+                            <p>**Défi :** Améliorer l'UX du checkout pour augmenter le taux de conversion.</p>
+                            <span class="tags">#React #SCSS #UsabilityTesting</span>
+                            <a href="pages/projet1-etude.html" class="details-link">Voir l'étude de cas &rarr;</a>
+                        </div>
+                    </article>
+                    
+                    <article class="project-card fade-in-element">
+                        <img src="assets/images/dashboard.jpg" alt="Capture d'écran du Projet 2">
+                        <div class="project-info">
+                            <h3>Dashboard d'entreprise accessible (WCAG)</h3>
+                            <p>**Défi :** Développer une interface Data-Viz respectant les normes d'accessibilité WCAG.</p>
+                            <span class="tags">#HTML5 #CSSGrid #A11y</span>
+                            <a href="pages/projet2-etude.html" class="details-link">Voir l'étude de cas &rarr;</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="competences" class="services-section">
+            <div class="container">
+                <h2>Mes Services</h2>
+                
+                <div class="services-grid">
+                    
+                    <div class="service-card fade-in-element">
+                        <i class="fa-solid fa-code service-icon"></i>
+                        <h3>Développement Web & Mobile</h3>
+                        <p>Création d’expériences rapides, fluides et intuitives avec **React, Next.js et React Native**.</p>
+                        
+                        <div class="service-details">
+                            <ul>
+                                <li><i class="fa-solid fa-circle-check"></i> Composants réutilisables</li>
+                                <li><i class="fa-solid fa-circle-check"></i> UX/UI optimisée</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Intégration d’APIs</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Déploiement automatisé</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card fade-in-element">
+                        <i class="fa-solid fa-pen-nib service-icon"></i>
+                        <h3>UI/UX Design</h3>
+                        <p>Je conçois des interfaces esthétiques et centrées utilisateur avec **Figma** et une approche design thinking.</p>
+                        
+                        <div class="service-details">
+                            <ul>
+                                <li><i class="fa-solid fa-circle-check"></i> Prototypage Figma</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Design system cohérent</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Expérience intuitive</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Cohérence visuelle</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card fade-in-element">
+                        <i class="fa-solid fa-robot service-icon"></i>
+                        <h3>IA & Automatisation</h3>
+                        <p>J’exploite l’intelligence artificielle et l’automatisation pour accélérer les tâches, réduire les erreurs et libérer du temps créatif.</p>
+                        
+                        <div class="service-details">
+                            <ul>
+                                <li><i class="fa-solid fa-circle-check"></i> Automatisation intelligente</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Intégration IA (GPT, Copilot)</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Workflows optimisés</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Gain de productivité</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Contactez-moi</h2>
+                <p>N’hésitez pas à me laisser un message pour toute collaboration, question ou projet. Je reviendrai vers vous dans les plus brefs délais.</p>
+                <a href="mailto:Toukemklaus@gmail.com" class="cta-button secondary-btn">Toukemklaus@gmail.com</a>
+                <div class="social-links">
+                    <a href="[Lien LinkedIn]" aria-label="LinkedIn">LinkedIn</a> |
+                    <a href="[Lien GitHub]" aria-label="GitHub">GitHub</a> |
+                    <a href="[Lien Instagram]" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; TOUKEM ZANZI yvan klaus. Fait avec passion pour l'UX.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>

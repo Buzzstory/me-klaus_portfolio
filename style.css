@@ -1,0 +1,659 @@
+/*
+    ======================================
+    1. VARIABLES (Thème Clair/Sombre)
+    ======================================
+*/
+:root {
+    /* Couleurs du Thème Clair */
+    --color-text: #1a1a1a;
+    /* CHANGEMENT: Fond de page (Bleu très clair/Alice Blue) */
+    --color-page-bg: #f0f8ff; 
+    /* Fond des sections principales et du header (Blanc pur) */
+    --color-background: #ffffff; 
+    --color-primary: #3498db;
+    /* Fond des sections secondaires (Gris clair) */
+    --color-secondary: #f4f7fa; 
+    /* Fond des cartes (Blanc pur) */
+    --color-card-bg: #ffffff;
+    --color-shadow-light: rgba(0, 0, 0, 0.1); /* Ombre légère */
+    --color-shadow-primary: rgba(52, 152, 219, 0.3);
+
+    /* Typographie */
+    --font-primary: 'Inter', sans-serif;
+}
+
+/* Thème Sombre */
+body.dark-mode {
+    --color-text: #e0e0e0;
+    /* CHANGEMENT: Fond de page (Bleu marine très foncé) */
+    --color-page-bg: #111e30;
+    /* Fond des sections principales et du header (Gris foncé) */
+    --color-background: #1e1e1e;
+    --color-primary: #6ab7ff;
+    /* Fond des sections secondaires */
+    --color-secondary: #2c2c2c;
+    /* Fond des cartes */
+    --color-card-bg: #333333;
+    --color-shadow-light: rgba(255, 255, 255, 0.15);
+    --color-shadow-primary: rgba(106, 183, 255, 0.2);
+}
+
+/*
+    ======================================
+    2. BASE & TYPOGRAPHIE
+    ======================================
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    /* Utilisation du nouveau fond uni */
+    background-color: var(--color-page-bg); 
+    color: var(--color-text);
+    line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.4s ease;
+
+    /* Suppression des styles d'image de fond */
+    background-image: none;
+    background-attachment: initial;
+    background-repeat: initial;
+    background-size: initial;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.5em;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; margin-bottom: 40px; }
+h3 { font-size: 1.5rem; }
+
+.main-title {
+    color: var(--color-text); 
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/*
+    ======================================
+    3. HEADER & NAVIGATION
+    ======================================
+*/
+.main-header {
+    /* Utilise --color-background (maintenant Blanc/Gris foncé) */
+    background-color: var(--color-background); 
+    
+    border-radius: 12px; 
+    margin: 15px 20px; 
+    width: calc(100% - 40px);
+    left: 20px;
+    
+    box-shadow: 0 10px 30px var(--color-shadow-light); 
+    border: 1px solid rgba(100, 100, 100, 0.1); 
+    
+    position: sticky;
+    top: 15px; 
+    z-index: 1000;
+    transition: all 0.3s ease-in-out;
+}
+
+.main-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+/* Conteneur des éléments de navigation (Desktop) */
+.nav-items {
+    display: flex;
+    align-items: center;
+}
+
+.main-header nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.main-header nav a:hover {
+    color: var(--color-primary);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+#theme-toggle {
+    background: var(--color-secondary);
+    border: 1px solid var(--color-text);
+    color: var(--color-text);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 25px; 
+    flex-shrink: 0; 
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+/* Bouton de menu caché sur desktop */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1002;
+}
+
+/*
+    ======================================
+    4. BOUTONS CTA (Call to Action)
+    ======================================
+*/
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #ffffff !important;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 25px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px var(--color-shadow-primary);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px var(--color-shadow-primary);
+    opacity: 0.9;
+}
+
+/*
+    ======================================
+    5. SECTIONS
+    ======================================
+*/
+section {
+    padding: 100px 0;
+    text-align: center;
+}
+
+/* --- HERO (Accueil) --- */
+#accueil {
+    padding: 100px 0;
+    text-align: left; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px; 
+}
+
+.hero-content {
+    flex: 1; 
+    max-width: 60%; 
+}
+
+.hero-content h2 {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+/* STYLES POUR LA PHOTO DE PROFIL */
+.profile-photo-container {
+    flex-shrink: 0;
+    width: 300px; 
+    height: 300px;
+    border-radius: 50%; 
+    overflow: hidden;
+    box-shadow: 0 10px 40px var(--color-shadow-light), 0 0 0 8px var(--color-primary); 
+    border: 5px solid var(--color-card-bg);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; 
+}
+
+.profile-photo-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), 0 0 0 10px var(--color-primary); 
+}
+
+.profile-photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* --- EFFET DE FRAPPE (Typewriter) --- */
+.typewriter {
+    color: var(--color-primary); 
+    display: inline-block; 
+}
+
+.typewriter::after {
+    content: '|';
+    display: inline-block;
+    color: var(--color-primary);
+    animation: 
+        blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--color-primary); }
+}
+
+/* --- SECTION STATISTIQUES --- */
+.stats-section {
+    background-color: var(--color-secondary);
+    padding: 60px 0;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+}
+
+.stat-item {
+    background-color: var(--color-card-bg);
+    padding: 30px 20px;
+    border-radius: 10px;
+    flex-basis: 30%;
+    box-shadow: 0 4px 15px var(--color-shadow-light);
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--color-shadow-primary);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    opacity: 0.8;
+}
+
+
+/* --- PROJETS --- */
+.projects-section {
+    /* Utilise --color-page-bg (fond bleu) */
+    background-color: var(--color-page-bg);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background-color: var(--color-card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px var(--color-shadow-light);
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    text-align: left;
+}
+
+.project-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px var(--color-shadow-primary);
+}
+
+.project-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.tags {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: var(--color-primary);
+    font-style: italic;
+    font-weight: 600;
+}
+
+.details-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.2s;
+}
+
+.details-link:hover {
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* --- SECTION SERVICES --- */
+.services-section {
+    background-color: var(--color-secondary); 
+    padding: 100px 0;
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background-color: var(--color-card-bg); 
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px var(--color-shadow-light); 
+    border-bottom: 5px solid var(--color-primary); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 35px var(--color-shadow-primary);
+    background-color: var(--color-background); 
+}
+
+.service-icon {
+    font-size: 3rem;
+    color: var(--color-primary); 
+    margin-bottom: 20px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1); 
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+.service-card p {
+    font-size: 1.05rem;
+    color: var(--color-text);
+    margin-bottom: 25px;
+    min-height: 4.5rem; 
+}
+
+.service-details {
+    margin-top: 20px;
+    text-align: left;
+    border-top: 1px solid rgba(100, 100, 100, 0.1);
+    padding-top: 15px;
+}
+
+.service-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.service-details li {
+    font-size: 0.95rem;
+    padding: 5px 0;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+}
+
+.service-details li i {
+    color: var(--color-primary);
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+/* --- CONTACT --- */
+.contact-section {
+    /* Utilise --color-page-bg (fond bleu) */
+    background-color: var(--color-page-bg);
+}
+
+.social-links {
+    margin-top: 25px;
+    font-size: 1.1rem;
+}
+
+.social-links a {
+    margin: 0 10px;
+    padding: 5px 0;
+    font-weight: 700;
+    color: var(--color-text);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/*
+    ======================================
+    6. FOOTER & ANIMATIONS
+    ======================================
+*/
+footer {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 0.9em;
+}
+
+.fade-in-element {
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.fade-in-visible {
+    opacity: 1 !important; 
+    transform: translateY(0) !important;
+}
+
+/*
+    ======================================
+    7. MEDIA QUERIES (Responsive Design)
+    ======================================
+*/
+/* --- Tablette (992px et moins) --- */
+@media (max-width: 992px) {
+    .main-header {
+        margin: 10px 15px; 
+        width: calc(100% - 30px);
+        left: 15px;
+        top: 10px;
+    }
+    
+    #accueil {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .hero-content {
+        max-width: 90%;
+    }
+
+    .hero-content h1, 
+    .hero-content h2, 
+    .hero-content p, 
+    .main-title {
+        text-align: center;
+    }
+    
+    .cta-button {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr; /* Une seule colonne pour les tablettes en portrait */
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* --- Mobile (768px et moins) --- */
+@media (max-width: 768px) {
+    h1, .main-title { font-size: 2rem; }
+    h2 { font-size: 1.4rem; }
+    
+    .main-header {
+        margin: 10px 10px;
+        width: calc(100% - 20px); 
+        left: 10px;
+        top: 10px;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+
+    /* --- SECTION HERO MOBILE --- */
+    #accueil {
+        gap: 30px;
+    }
+    
+    .profile-photo-container {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+    
+    /* --- GESTION NAVIGATION MOBILE --- */
+    .main-header nav {
+        /* Garde le logo et le menu/toggle sur une ligne */
+        flex-direction: row; 
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+    }
+    
+    .menu-toggle {
+        display: block; /* Affiche le bouton hamburger */
+    }
+
+    .nav-items {
+        /* Masque et positionne le menu en plein écran */
+        visibility: hidden;
+        opacity: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--color-background); 
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1001;
+        overflow-y: auto;
+        transform: translateY(-100vh);
+        transition: transform 0.3s ease-out, opacity 0.3s ease-out, visibility 0.3s ease-out;
+        padding-bottom: 50px; 
+    }
+
+    .nav-items.nav-open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .nav-items > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .main-header nav a {
+        font-size: 1.5rem;
+        margin: 15px 0;
+    }
+    
+    #theme-toggle {
+        font-size: 1.5rem;
+        width: 50px;
+        height: 50px;
+        margin: 20px 0 0 0; 
+    }
+    /* --- FIN GESTION NAVIGATION MOBILE --- */
+
+    /* --- SECTIONS GRILLES MOBILE --- */
+    .projects-grid, .services-grid, .stats-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        gap: 20px; /* Réduit l'espace entre les éléments empilés */
+    }
+
+    .stat-item {
+        margin-bottom: 0;
+    }
+    
+    .project-card, .service-card {
+        max-width: 100%; 
+    }
+    .service-card p {
+        min-height: auto; /* Supprime la hauteur minimale sur mobile */
+    }
+}
